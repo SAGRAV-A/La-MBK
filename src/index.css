@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --mbk-bg: #0a0b0a;
+    --mbk-bg-2: #11140f;
+    --mbk-panel: #161a13;
+    --mbk-line: #2a2f24;
+    --mbk-text: #e8e6df;
+    --mbk-muted: #9aa091;
+    --mbk-accent: #6f8a4d;
+    --mbk-accent-2: #c9d6a8;
+    --mbk-gold: #b9a26a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--mbk-bg);
+    color: var(--mbk-text);
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "kern", "liga";
+}
+
+.font-display {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.font-body {
+    font-family: "Inter", sans-serif;
+}
+
+/* selection */
+::selection {
+    background: var(--mbk-accent);
+    color: #0a0a0a;
+}
+
+/* grain overlay */
+.grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+}
+
+/* fade-up animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reveal {
+    opacity: 0;
+}
+
+.reveal.in {
+    animation: fadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* image hover */
+.img-frame {
+    overflow: hidden;
+    border: 1px solid var(--mbk-line);
+    background: #0a0a0a;
+}
+
+.img-frame img {
+    transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.4s ease;
+}
+
+.img-frame:hover img {
+    transform: scale(1.04);
+    filter: brightness(1.05);
+}
+
+/* divider */
+.hairline {
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--mbk-line) 30%,
+        var(--mbk-line) 70%,
+        transparent
+    );
+}
+
+/* side nav */
+.side-nav {
+    position: fixed;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 50;
+}
+
+.side-nav-shell {
+    background: rgba(14, 16, 12, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--mbk-line);
+    border-radius: 999px;
+    transition:
+        border-radius 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+}
+
+.side-nav-shell.open {
+    border-radius: 22px;
+}
+
+/* hide scrollbar on horizontal scroll containers */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* video container */
+.video-wrap {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border: 1px solid var(--mbk-line);
+    background: #000;
+}
+
+.video-wrap iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* section anchor offset for fixed nav */
+section[id] {
+    scroll-margin-top: 24px;
+}
+
+/* hero background */
+.hero-bg {
+    background:
+        radial-gradient(
+            1200px 600px at 20% 0%,
+            rgba(111, 138, 77, 0.18),
+            transparent 60%
+        ),
+        radial-gradient(
+            900px 500px at 100% 100%,
+            rgba(185, 162, 106, 0.08),
+            transparent 60%
+        ),
+        var(--mbk-bg);
+}
+
+/* horizontal divider with snake-skin pattern */
+.scale-divider {
+    height: 14px;
+    background-image: radial-gradient(
+        circle at 50% 100%,
+        var(--mbk-line) 0 3px,
+        transparent 4px
+    );
+    background-size: 14px 14px;
+    background-repeat: repeat-x;
+    background-position: center;
+    opacity: 0.6;
+}
+
+/* utility: vertical text */
+.vtext {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-size: 10px;
+    color: var(--mbk-muted);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--mbk-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* responsive headings */
+.h-display {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+}

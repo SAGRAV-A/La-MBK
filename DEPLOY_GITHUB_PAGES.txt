@@ -1,0 +1,156 @@
+==========================================================
+  DESPLIEGUE A GITHUB PAGES — Serpiente Topo Negra Mexicana
+  (Proyecto: Vite + React + Tailwind + gh-pages)
+==========================================================
+
+Sigue estos pasos al pie de la letra para publicar la página
+en GitHub Pages usando "yarn deploy".
+
+----------------------------------------------------------
+PRE-REQUISITOS
+----------------------------------------------------------
+1. Tener instalado Node.js 18 o superior:
+       https://nodejs.org/
+2. Tener instalado Yarn (clásico):
+       npm install -g yarn
+3. Tener Git instalado y una cuenta en GitHub:
+       https://git-scm.com/  |  https://github.com/
+
+----------------------------------------------------------
+PASO 1 — DESCOMPRIMIR Y ABRIR EN VS CODE
+----------------------------------------------------------
+1.1  Descomprime el archivo "mbk-site.zip".
+1.2  Abre la carpeta resultante "mbk-site/" en Visual Studio
+     Code (Archivo → Abrir carpeta...).
+1.3  Abre una terminal integrada (Ctrl + ñ  o  Ctrl + `).
+
+----------------------------------------------------------
+PASO 2 — INSTALAR DEPENDENCIAS
+----------------------------------------------------------
+Dentro de la carpeta del proyecto, ejecuta:
+
+       yarn install
+
+(Esto descargará React, Vite, Tailwind y gh-pages.)
+
+Para previsualizar localmente antes de desplegar:
+
+       yarn dev
+
+Y abre http://localhost:5173 en tu navegador.
+
+----------------------------------------------------------
+PASO 3 — CREAR EL REPOSITORIO EN GITHUB
+----------------------------------------------------------
+3.1  Entra a https://github.com/new
+3.2  Nombre del repositorio (ejemplo): "mbk-site"
+3.3  Visibilidad: Public (obligatorio para GitHub Pages
+     gratuito) o Private si tienes cuenta Pro.
+3.4  NO marques "Add a README" ni .gitignore (ya los traes).
+3.5  Pulsa "Create repository".
+
+GitHub te mostrará la URL del repo, por ejemplo:
+       https://github.com/TU_USUARIO/mbk-site.git
+
+----------------------------------------------------------
+PASO 4 — CONFIGURAR EL PROYECTO PARA TU REPO
+----------------------------------------------------------
+4.1  Abre el archivo "package.json" y EDITA la línea:
+
+       "homepage": "https://USUARIO.github.io/REPOSITORIO",
+
+     Reemplaza USUARIO por tu usuario de GitHub y
+     REPOSITORIO por el nombre exacto del repo.
+     Ejemplo:
+       "homepage": "https://juanlopez.github.io/mbk-site",
+
+4.2  Abre "vite.config.js" y cambia la línea:
+
+       base: "./",
+
+     por:
+
+       base: "/mbk-site/",
+
+     (sustituye "mbk-site" por el nombre EXACTO de tu repo,
+      con barras al inicio y al final).
+
+     Si despliegas en un repo llamado USUARIO.github.io
+     (root del usuario), deja  base: "/".
+
+----------------------------------------------------------
+PASO 5 — SUBIR EL CÓDIGO A GITHUB
+----------------------------------------------------------
+En la terminal (dentro de la carpeta del proyecto):
+
+       git init
+       git add .
+       git commit -m "Inicial: página MBK"
+       git branch -M main
+       git remote add origin https://github.com/TU_USUARIO/mbk-site.git
+       git push -u origin main
+
+(Si Git te pide credenciales, usa tu usuario de GitHub
+ y un Personal Access Token como contraseña:
+ https://github.com/settings/tokens )
+
+----------------------------------------------------------
+PASO 6 — DESPLEGAR CON YARN DEPLOY
+----------------------------------------------------------
+Ejecuta el comando:
+
+       yarn deploy
+
+¿Qué hace internamente?
+   1. Corre "yarn build"  → genera la carpeta dist/
+   2. Publica el contenido de dist/ a la rama "gh-pages"
+      de tu repositorio en GitHub.
+
+Verás un mensaje como:
+       Published
+
+----------------------------------------------------------
+PASO 7 — ACTIVAR GITHUB PAGES
+----------------------------------------------------------
+7.1  Entra a tu repo en GitHub.
+7.2  Settings → Pages (menú lateral izquierdo).
+7.3  En "Source" selecciona:
+         Branch:  gh-pages
+         Folder:  / (root)
+7.4  Pulsa "Save".
+7.5  Espera 1–2 minutos. Tu página estará disponible en:
+
+       https://TU_USUARIO.github.io/mbk-site/
+
+----------------------------------------------------------
+ACTUALIZACIONES POSTERIORES
+----------------------------------------------------------
+Cada vez que hagas cambios al código:
+
+       git add .
+       git commit -m "Descripción del cambio"
+       git push
+       yarn deploy
+
+----------------------------------------------------------
+PROBLEMAS COMUNES
+----------------------------------------------------------
+• "Página en blanco / 404 en assets":
+    Revisa que "base" en vite.config.js coincida exacto con
+    el nombre de tu repositorio (con las barras "/").
+
+• "yarn deploy" falla con error de Git:
+    Asegúrate de haber hecho al menos un push a "main".
+
+• Imágenes no cargan:
+    Verifica que la carpeta public/images/ existe y que
+    el build (yarn build) la copia a dist/images/.
+
+• Permisos al hacer push:
+    Crea un Personal Access Token en GitHub y úsalo como
+    contraseña, o configura SSH:
+    https://docs.github.com/en/authentication
+
+==========================================================
+            ¡Listo! Tu página MBK está publicada.
+==========================================================
