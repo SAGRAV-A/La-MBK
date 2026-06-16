@@ -1,10 +1,9 @@
 {
   "name": "La-MBK",
-  "homepage": "https://github.com/SAGRAV-A/La-MBK.git",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "homepage": "https://USUARIO.github.io/REPOSITORIO",
+  "homepage": "https://SAGRAV-A.github.io/La-MBK",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
